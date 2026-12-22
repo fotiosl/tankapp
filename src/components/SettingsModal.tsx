@@ -190,7 +190,7 @@ function SettingsModalContent({
           <div className="space-y-1">
             <p className="font-semibold text-emerald-800 dark:text-emerald-300">
               {apiStatus.proxyConfigured
-                ? 'API-Key über Vercel-Proxy aktiv'
+                ? 'API-Key über Server-Proxy aktiv'
                 : 'Lokaler API-Key (.env) aktiv'}
             </p>
             <p className="text-emerald-800/80 dark:text-emerald-400/80 leading-relaxed text-[11px]">

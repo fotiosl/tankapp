@@ -372,7 +372,7 @@ export async function fetchStations(
     }
   }
 
-  // 2. Primär: Vercel Serverless Function (/api/stations), wenn Proxy-Modus aktiv
+  // 2. Primär: Serverless Function (/api/stations), wenn Proxy-Modus aktiv
   if (mode === 'proxy') {
     let shouldFallbackToDirect = false;
     const { signal: proxySignal, cleanup } = createTimedSignal(signal, REQUEST_TIMEOUT_MS);
@@ -767,7 +767,7 @@ export async function searchAddress(
     cleanupProxy();
   }
 
-  // 2. Lokaler Fallback (z.B. `vite dev` ohne Vercel Functions)
+  // 2. Lokaler Fallback (z.B. `vite dev` ohne die Functions aus api/)
   const params = new URLSearchParams({
     q: trimmed,
     format: 'json',

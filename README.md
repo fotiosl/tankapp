@@ -13,7 +13,7 @@
 **Eine moderne, blitzschnelle Progressive Web App (PWA) für minutengenaue Spritpreise in Deutschland.**  
 *Speziell für das iPhone und mobile Browser optimiert – schlank, datensparsam und ohne überladene App-Store-Werbung.*
 
-[Features](#-features) • [Tech Stack](#-tech-stack) • [Schnellstart](#-schnellstart-lokal) • [iPhone Installation](#-auf-dem-iphone-installieren-pwa) • [API & Vercel](#-tankerk%C3%B6nig-api--deployment) • [Lizenz](#-lizenz--datenquelle)
+[Features](#-features) • [Tech Stack](#-tech-stack) • [Schnellstart](#-schnellstart-lokal) • [iPhone Installation](#-auf-dem-iphone-installieren-pwa) • [API & Deployment](#-tankerk%C3%B6nig-api--deployment) • [Lizenz](#-lizenz--datenquelle)
 
 </div>
 
@@ -43,7 +43,7 @@ Egal ob auf dem Weg zur Arbeit, vor der Urlaubsfahrt oder spontan unterwegs: Tan
 - 🎚️ **Flexibler Suchradius & Routen-Modus**: Debounced Suchkreis von 1 km bis 25 km sowie Korridor-Suche entlang einer Luftlinien-Strecke.
 - 🔄 **Pull-to-Refresh & Offline-Fallback**: Bequemes Herunterziehen zum Aktualisieren der Preise sowie automatische Anzeige zuletzt geladener Preise bei fehlender Netzverbindung.
 - 📱 **Native PWA-Erfahrung**: 1-Klick-Installation auf Android/Desktop (`beforeinstallprompt`) sowie iOS-Homescreen-Anleitung.
-- 🛡️ **Integrierte Vercel Serverless Proxies**: Schützen den Tankerkönig-API-Key serverseitig (`/api/stations`) und kapseln die Nominatim-Ortssuche (`/api/geocode`) mit Rate-Limiting, Edge-Caching und Security-Headern.
+- 🛡️ **Integrierte Serverless Proxies**: Schützen den Tankerkönig-API-Key serverseitig (`/api/stations`) und kapseln die Nominatim-Ortssuche (`/api/geocode`) mit Rate-Limiting, Edge-Caching und Security-Headern.
 - 🧪 **Eingebauter Demo-Modus**: Teste die App sofort nach dem Klonen – auch ohne eigenen API-Key.
 
 ---
@@ -58,7 +58,7 @@ Egal ob auf dem Weg zur Arbeit, vor der Urlaubsfahrt oder spontan unterwegs: Tan
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | Responsives, hochmodernes Utility-First CSS |
 | **Karten** | [Leaflet](https://leafletjs.com/) & CartoDB | Schnelle, interaktive Kartendarstellung ohne Google-Maps-Kosten |
 | **Icons** | [Lucide React](https://lucide.dev/) | Konsistente, moderne Vektor-Icons |
-| **Backend / Proxy** | [Vercel Serverless Functions](https://vercel.com/) | API-Key-Verschleierung & Edge Caching (`/api/stations`) |
+| **Backend / Proxy** | [Cloudflare Workers](https://workers.cloudflare.com/) | API-Key-Verschleierung & Edge Caching (`/api/stations`) |
 | **Datenquelle** | [Tankerkönig API (MTS-K)](https://creativecommons.tankerkoenig.de/) | Offizielle deutsche Kraftstoff-Marktdaten |
 
 ---
@@ -116,15 +116,13 @@ npm run build          # Produktions-Build
 Der API-Key kann auf drei Wegen genutzt werden:
 1. **In den App-Einstellungen**: Über das **Zahnrad-Symbol (Einstellungen)** oben rechts direkt im Browser / auf dem Smartphone eingeben (wird lokal im Browser gespeichert).
 2. **In der lokalen `.env`**: Als `VITE_TANKERKOENIG_API_KEY=...` für die lokale Entwicklung.
-3. **Auf Vercel (Empfohlen für Produktion)**: Als Umgebungsvariable `TANKERKOENIG_API_KEY` im Vercel Dashboard hinterlegen. Optional können zusätzliche CORS-Origins per `ALLOWED_ORIGINS` (kommasepariert) freigeschaltet werden. Dadurch greift das Frontend auf den sicheren Serverless Proxy `/api/stations` zu, ohne dass der Key im Client-Code exponiert wird.
+3. **Auf Cloudflare (Empfohlen für Produktion)**: Als Secret `TANKERKOENIG_API_KEY` in den Einstellungen des Workers hinterlegen. Optional können zusätzliche CORS-Origins per `ALLOWED_ORIGINS` (kommasepariert) freigeschaltet werden. Dadurch greift das Frontend auf den sicheren Serverless Proxy `/api/stations` zu, ohne dass der Key im Client-Code exponiert wird.
 
-### Deployment auf Vercel
-Das Projekt ist vorkonfiguriert für [Vercel](https://vercel.com/):
-1. Verknüpfe dein GitHub-Repository mit Vercel.
-2. Füge unter **Project Settings > Environment Variables** hinzu:
-   - Key: `TANKERKOENIG_API_KEY`
-   - Value: `dein_tankerkoenig_api_key`
-3. Klicke auf **Deploy** – fertig! Du erhältst eine verschlüsselte HTTPS-URL (z. B. `https://tankapp.vercel.app`), auf der auch die Geolocation-API auf Mobilgeräten sicher funktioniert.
+### Deployment auf Cloudflare Workers
+Das Projekt ist in `wrangler.jsonc` vorkonfiguriert für [Cloudflare Workers](https://workers.cloudflare.com/):
+1. Verknüpfe dein GitHub-Repository unter **Workers & Pages > Create** (Build: `npm run build`, Deploy: `npx wrangler deploy`).
+2. Füge nach dem ersten Build unter **Settings > Runtime variables and secrets** das Secret `TANKERKOENIG_API_KEY` hinzu.
+3. Fertig! Du erhältst eine verschlüsselte HTTPS-URL (z. B. `https://tankapp.<dein-name>.workers.dev`), auf der auch die Geolocation-API auf Mobilgeräten sicher funktioniert.
 
 ---
 
@@ -132,7 +130,7 @@ Das Projekt ist vorkonfiguriert für [Vercel](https://vercel.com/):
 
 Die Web-App kann ohne Umweg über den App Store direkt auf dem iPhone-Homescreen abgelegt werden:
 
-1. Öffne die deployte URL (z. B. `https://tankapp.vercel.app`) in **Safari** auf deinem iPhone.
+1. Öffne die deployte URL (z. B. `https://tankapp.<dein-name>.workers.dev`) in **Safari** auf deinem iPhone.
 2. Tippe in der unteren Safari-Leiste auf das **„Teilen“-Symbol** (Quadrat mit Pfeil nach oben).
 3. Scrolle in der Liste nach unten und wähle **„Zum Home-Bildschirm“** (*Add to Home Screen*).
 4. Tippe oben rechts auf **„Hinzufügen“**.
@@ -144,12 +142,12 @@ Die Web-App kann ohne Umweg über den App Store direkt auf dem iPhone-Homescreen
 
 ```text
 tankapp/
-├── api/                     # Vercel Serverless Functions
+├── api/                     # Serverless Functions
 │   ├── _shared.js           # Gemeinsame CORS-, Security- & Rate-Limit-Helfer
 │   ├── stations.js          # Tankerkönig-Proxy mit Eingabevalidierung & Edge-Caching
 │   └── geocode.js           # Nominatim-Proxy mit konformem User-Agent & 24h-Caching
 ├── public/                  # Statische Assets, Service Worker & PWA-Icons
-├── tests/                   # Backend-Tests für Vercel Serverless Functions
+├── tests/                   # Backend-Tests für Functions und Worker
 ├── src/
 │   ├── components/          # React-UI-Komponenten (MapView & Modals lazy-loaded)
 │   │   ├── AddressSearchBox.tsx # Wiederverwendbare Ortssuche
@@ -172,7 +170,9 @@ tankapp/
 ├── .github/workflows/ci.yml # GitHub Actions CI (Typecheck, Lint, Test, Build)
 ├── package.json
 ├── tsconfig.json
-├── vercel.json              # Security-Header, SW-Caching & SPA-Rewrites
+├── cloudflare/              # Worker, der die Functions aus api/ ausführt
+├── wrangler.jsonc           # Cloudflare-Konfiguration (Header: public/_headers)
+├── vercel.json              # Dieselben Regeln für ein Deployment auf Vercel
 └── vite.config.ts           # Vite Konfiguration
 ```
 
