@@ -56,7 +56,7 @@ Egal ob auf dem Weg zur Arbeit, vor der Urlaubsfahrt oder spontan unterwegs: Tan
 | **Sprache** | [TypeScript 7](https://www.typescriptlang.org/) | Typsicherheit und native Performance |
 | **Build-Tool** | [Vite 8](https://vite.dev/) | Extrem schnelle HMR & schlanke Production-Bundles |
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | Responsives, hochmodernes Utility-First CSS |
-| **Karten** | [Leaflet](https://leafletjs.com/) & CartoDB | Schnelle, interaktive Kartendarstellung ohne Google-Maps-Kosten |
+| **Karten** | [Leaflet](https://leafletjs.com/) & [OpenStreetMap](https://www.openstreetmap.org/) | Schnelle, interaktive Kartendarstellung ohne Google-Maps-Kosten |
 | **Icons** | [Lucide React](https://lucide.dev/) | Konsistente, moderne Vektor-Icons |
 | **Backend / Proxy** | [Cloudflare Workers](https://workers.cloudflare.com/) | API-Key-Verschleierung & Rate-Limiting (`/api/stations`) |
 | **Datenquelle** | [Tankerkönig API (MTS-K)](https://creativecommons.tankerkoenig.de/) | Offizielle deutsche Kraftstoff-Marktdaten |

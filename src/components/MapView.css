@@ -6,6 +6,15 @@
   z-index: 10;
 }
 
+/* OpenStreetMap bietet nur helle Kacheln: umkehren und den Farbton zurückdrehen (Wasser bleibt blau) */
+:root.dark .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) saturate(0.7);
+}
+
+:root.dark .leaflet-container {
+  background: #1b1f27;
+}
+
 .leaflet-popup-content-wrapper {
   background: #ffffff !important;
   color: #0f172a !important;

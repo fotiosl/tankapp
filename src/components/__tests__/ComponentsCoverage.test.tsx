@@ -274,6 +274,11 @@ describe('Extended Component Coverage', () => {
     // Outer container has isolate stacking context
     expect(container.firstElementChild?.className).toContain('isolate');
 
+    // OpenStreetMap requires its credit on the map
+    expect(
+      container.querySelector('a[href="https://www.openstreetmap.org/copyright"]')
+    ).toBeInTheDocument();
+
     // Rerender with favorite toggled & light theme (in-place marker update, no crash)
     rerender(
       <MapView

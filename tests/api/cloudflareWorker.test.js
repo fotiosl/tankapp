@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../../cloudflare/worker.js';
 
@@ -34,5 +35,14 @@ describe('Cloudflare Worker', () => {
     const response = await ask(SEARCH);
     expect(response.status).toBe(200);
     expect(response.headers.get('Cache-Control')).toBe('public, max-age=0, must-revalidate');
+  });
+
+  it('allows the map tiles in the content security policy of both hosts', () => {
+    const cloudflare = readFileSync('public/_headers', 'utf8').match(/Content-Security-Policy: (.+)/)?.[1];
+    const vercel = readFileSync('vercel.json', 'utf8').match(/"(default-src [^"]+)"/)?.[1];
+    expect(cloudflare?.trim()).toBe(vercel);
+    const tiles = readFileSync('src/components/MapView.tsx', 'utf8').match(/TILE_URL = '(https:\/\/[^/]+)/)?.[1];
+    expect(tiles).toBeDefined();
+    expect(vercel).toContain(`img-src 'self' data: ${tiles};`);
   });
 });

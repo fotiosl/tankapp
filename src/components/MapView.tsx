@@ -18,13 +18,11 @@ import { Navigation, Maximize2 } from 'lucide-react';
 
 const EMPTY_FAVORITES: readonly string[] = [];
 
-const TILE_URLS: Record<ThemeMode, string> = {
-  light: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
-  dark: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-};
+// Kostenlos und ohne Schlüssel. Es gibt nur helle Kacheln, MapView.css dunkelt sie im Dark-Mode ab.
+const TILE_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
 const TILE_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions" target="_blank" rel="noreferrer">CARTO</a>';
+  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors';
 
 interface ManagedMarker {
   marker: L.Marker;
@@ -316,14 +314,12 @@ export function MapView({
 }: MapViewProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<L.Map | null>(null);
-  const tileLayerRef = useRef<L.TileLayer | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const markersByKeyRef = useRef<Map<string, ManagedMarker>>(new Map());
   const routeLayerRef = useRef<L.LayerGroup | null>(null);
   const userMarkerRef = useRef<L.Marker | null>(null);
 
   const initialCenterRef = useRef<[number, number]>([userCoords.lat, userCoords.lng]);
-  const initialThemeRef = useRef<ThemeMode>(theme);
   const prevCoordsRef = useRef<[number, number]>([userCoords.lat, userCoords.lng]);
   const [mapZoom, setMapZoom] = useState(13);
 
@@ -337,7 +333,7 @@ export function MapView({
       zoomControl: false,
     });
 
-    const tileLayer = L.tileLayer(TILE_URLS[initialThemeRef.current], {
+    L.tileLayer(TILE_URL, {
       attribution: TILE_ATTRIBUTION,
       maxZoom: 19,
     }).addTo(map);
@@ -352,7 +348,6 @@ export function MapView({
     };
     map.on('zoomend', handleZoomEnd);
 
-    tileLayerRef.current = tileLayer;
     routeLayerRef.current = routeLayer;
     markersLayerRef.current = markersLayer;
     mapInstanceRef.current = map;
@@ -364,18 +359,11 @@ export function MapView({
       map.remove();
       managedMap.clear();
       mapInstanceRef.current = null;
-      tileLayerRef.current = null;
       routeLayerRef.current = null;
       markersLayerRef.current = null;
       userMarkerRef.current = null;
     };
   }, []);
-
-  // Kartenkacheln an Light/Dark-Theme anpassen
-  useEffect(() => {
-    if (!tileLayerRef.current) return;
-    tileLayerRef.current.setUrl(TILE_URLS[theme]);
-  }, [theme]);
 
   // Aktualisiere Position des Nutzer-Markers und folge Standortänderungen
   useEffect(() => {
