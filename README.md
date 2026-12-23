@@ -43,7 +43,7 @@ Egal ob auf dem Weg zur Arbeit, vor der Urlaubsfahrt oder spontan unterwegs: Tan
 - 🎚️ **Flexibler Suchradius & Routen-Modus**: Debounced Suchkreis von 1 km bis 25 km sowie Korridor-Suche entlang einer Luftlinien-Strecke.
 - 🔄 **Pull-to-Refresh & Offline-Fallback**: Bequemes Herunterziehen zum Aktualisieren der Preise sowie automatische Anzeige zuletzt geladener Preise bei fehlender Netzverbindung.
 - 📱 **Native PWA-Erfahrung**: 1-Klick-Installation auf Android/Desktop (`beforeinstallprompt`) sowie iOS-Homescreen-Anleitung.
-- 🛡️ **Integrierte Serverless Proxies**: Schützen den Tankerkönig-API-Key serverseitig (`/api/stations`) und kapseln die Nominatim-Ortssuche (`/api/geocode`) mit Rate-Limiting, Edge-Caching und Security-Headern.
+- 🛡️ **Integrierte Serverless Proxies**: Schützen den Tankerkönig-API-Key serverseitig (`/api/stations`) und kapseln die Nominatim-Ortssuche (`/api/geocode`) mit Rate-Limiting und Eingabeprüfung.
 - 🧪 **Eingebauter Demo-Modus**: Teste die App sofort nach dem Klonen – auch ohne eigenen API-Key.
 
 ---
@@ -58,7 +58,7 @@ Egal ob auf dem Weg zur Arbeit, vor der Urlaubsfahrt oder spontan unterwegs: Tan
 | **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) | Responsives, hochmodernes Utility-First CSS |
 | **Karten** | [Leaflet](https://leafletjs.com/) & CartoDB | Schnelle, interaktive Kartendarstellung ohne Google-Maps-Kosten |
 | **Icons** | [Lucide React](https://lucide.dev/) | Konsistente, moderne Vektor-Icons |
-| **Backend / Proxy** | [Cloudflare Workers](https://workers.cloudflare.com/) | API-Key-Verschleierung & Edge Caching (`/api/stations`) |
+| **Backend / Proxy** | [Cloudflare Workers](https://workers.cloudflare.com/) | API-Key-Verschleierung & Rate-Limiting (`/api/stations`) |
 | **Datenquelle** | [Tankerkönig API (MTS-K)](https://creativecommons.tankerkoenig.de/) | Offizielle deutsche Kraftstoff-Marktdaten |
 
 ---
@@ -144,7 +144,7 @@ Die Web-App kann ohne Umweg über den App Store direkt auf dem iPhone-Homescreen
 tankapp/
 ├── api/                     # Serverless Functions
 │   ├── _shared.js           # Gemeinsame CORS-, Security- & Rate-Limit-Helfer
-│   ├── stations.js          # Tankerkönig-Proxy mit Eingabevalidierung & Edge-Caching
+│   ├── stations.js          # Tankerkönig-Proxy mit Eingabevalidierung & Rate-Limiting
 │   └── geocode.js           # Nominatim-Proxy mit konformem User-Agent & 24h-Caching
 ├── public/                  # Statische Assets, Service Worker & PWA-Icons
 ├── tests/                   # Backend-Tests für Functions und Worker
