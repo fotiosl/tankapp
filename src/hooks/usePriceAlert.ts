@@ -13,6 +13,10 @@ export interface PriceAlertHit {
 const ALERT_META_KEY = 'tankapp_last_alert_meta';
 const COOLDOWN_MS = 1000 * 60 * 60 * 4;
 
+function openDesktopNotification(title: string, options: NotificationOptions): Notification {
+  return new Notification(title, options);
+}
+
 async function showBrowserOrSwNotification(title: string, body: string): Promise<void> {
   if (typeof window === 'undefined' || !('Notification' in window)) return;
   if (Notification.permission !== 'granted') return;
@@ -37,8 +41,7 @@ async function showBrowserOrSwNotification(title: string, body: string): Promise
   }
 
   try {
-    const notification = new Notification(title, options);
-    void notification;
+    openDesktopNotification(title, options);
   } catch {
     // Ignore constructor errors on platforms requiring SW notifications
   }
